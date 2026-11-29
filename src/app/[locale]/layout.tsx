@@ -67,6 +67,13 @@ export const metadata: Metadata = {
     follow: true,
     googleBot: { index: true, follow: true, 'max-snippet': -1, 'max-image-preview': 'large' },
   },
+  verification: {
+    // Saudi Ministry of Commerce — E-commerce documentation (التجارة الإلكترونية)
+    // Links the online store to CR 7042559364 (Creative Alpha Commercial).
+    other: {
+      'domain-verification': '2e609128c1dbe137a92b7f42e3aa176fb9c8598ce62415940f6bcbb9ced185ed',
+    },
+  },
 }
 
 // PWA viewport + theme color — must be a separate `viewport` export in Next 14+
