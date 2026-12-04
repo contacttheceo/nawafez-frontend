@@ -17,11 +17,17 @@ const VERIFICATION_CODE =
   '2e609128c1dbe137a92b7f42e3aa176fb9c8598ce62415940f6bcbb9ced185ed'
 
 function rootVerificationPage(targetLocale: 'ar' | 'en'): NextResponse {
+  // noindex on both the meta tag and the X-Robots-Tag header: without it,
+  // Google crawled this shell, saw it had its own valid HTML, and picked
+  // `/` as the canonical for `/ar` — kicking the real Arabic homepage out
+  // of the index. The verification tag only needs to be reachable to the
+  // Saudi MoC crawler, not indexed by Google.
   const html = `<!DOCTYPE html>
 <html lang="${targetLocale}" dir="${targetLocale === 'ar' ? 'rtl' : 'ltr'}">
 <head>
 <meta charset="utf-8">
 <meta name="domain-verification" content="${VERIFICATION_CODE}">
+<meta name="robots" content="noindex, follow">
 <meta http-equiv="refresh" content="0; url=/${targetLocale}">
 <link rel="canonical" href="https://www.nwafizlogi.com/${targetLocale}">
 <title>نوافذ — Nwafiz Logistics</title>
@@ -36,6 +42,7 @@ function rootVerificationPage(targetLocale: 'ar' | 'en'): NextResponse {
     headers: {
       'Content-Type': 'text/html; charset=utf-8',
       'Cache-Control': 'public, max-age=300, s-maxage=300',
+      'X-Robots-Tag': 'noindex, follow',
     },
   })
 }
